@@ -28,7 +28,13 @@ no build step, no server-side code, no framework. Deployable to GitHub Pages as-
             └── 01.svg ... 06.svg      Gallery photos (click any to open the lightbox)
 ```
 
-Service slugs used under `images/services/`: `kitchen`, `bathroom`, `bedroom`, `adus`, `decks`.
+Service slugs used under `images/services/`: `kitchen`, `bathroom`, `bedroom`, `adus`, `decks`, `living-room`.
+
+Every page links the stylesheet as `css/styles.css?v=N` instead of a bare path. Browsers
+(and GitHub Pages' CDN) cache CSS aggressively, so editing `styles.css` without changing
+the URL means visitors can keep seeing the old styles for a while after you deploy. **Any
+time you edit `css/styles.css`, bump the `?v=N` number on every page that links it** so
+visitors reliably get the new file.
 
 Clicking a gallery photo opens a lightbox with next/prev navigation between the
 photos in that same gallery (`js/lightbox.js`, included on `services.html`). It's a
@@ -61,7 +67,6 @@ keep the same number of `<figure>` entries in `services.html`, or add/remove
 - Gallery images: `images/services/{slug}/01.svg` .. `06.svg`
 - Hero image: `images/hero/hero-home.svg` (used on the home page)
 - Page banner image: `images/hero/hero-banner.svg` (used on Services/About/Testimonials/Contact)
-- Team photos: `images/team/founder.svg`. The About page's crew-photo slot currently reuses the brand banner (`images/hero/hero-home.svg`) — swap in a real crew/jobsite photo when available.
 
 Keep photos reasonably compressed (a few hundred KB max) so the site stays fast.
 Update the `alt` text on each `<img>` in the HTML to describe the real photo.
@@ -75,7 +80,6 @@ and add a link to it in:
 - the home page service cards (`index.html`)
 - the "jump to service" list at the top of `services.html`
 - the footer "Services" column (every page)
-- the Project Type dropdown on `contact.html`
 
 ### 3. Add or edit testimonials
 
@@ -94,37 +98,37 @@ Edit `data/testimonials.json` only — the page JS renders it automatically on b
 
 `location` and `rating` are optional. No HTML or JS changes required.
 
-### 4. Connect the Brevo contact form
+### 4. The Brevo contact form
 
-`contact.html` ships with a working-looking placeholder form (it doesn't submit
-anywhere yet) inside a clearly marked block:
+`contact.html` is connected to a live Brevo form. The embed has three parts that
+travel together:
+- A `<style>` block in `<head>` (Brevo's fonts and form CSS resets)
+- The form markup itself, inside `<div id="brevo-form-container">`, marked with
+  `<!-- BREVO_FORM_EMBED:START -->` / `:END` comments
+- A `<script>` block just before `</body>` (Brevo's validation/submit JS) plus the
+  `sibforms.com/.../main.js` script tag
 
-```html
-<!-- BREVO_FORM_EMBED:START -->
-... placeholder form ...
-<!-- BREVO_FORM_EMBED:END -->
-```
+The confirmation page shown after a successful submit is `thank-you.html`
+(configured in Brevo under the form's "Confirmation page" setting), which reuses
+the site's header/footer and is marked `noindex` so it doesn't show up in search.
 
-To connect it:
-1. In Brevo, go to **Contacts → Forms**, build/style your form (Name, Email, Phone,
-   Project Type, Message fields to match the placeholder).
-2. Copy the embed code Brevo gives you.
-3. In `contact.html`, delete everything between `BREVO_FORM_EMBED:START` and
-   `BREVO_FORM_EMBED:END` (including the placeholder `<form>`) and paste Brevo's
-   embed code in its place. Leave the surrounding `<div id="brevo-form-container">`
-   in place so page spacing still applies.
+To edit the form's fields later, change it in Brevo (**Marketing → Forms**) and
+regenerate the embed code, then replace all three pieces above together — don't
+edit the field names/IDs by hand, since they're tied to how Brevo maps submissions.
 
-### 5. Update business info (phone, service area, license #)
+### 5. Update business info (phone, email, service area, license #)
 
 These are currently repeated in the header/footer of every page and in
 `contact.html`/`about.html`:
 - Phone: `(714) 232-6699` (appears as both display text and `tel:+17142326699` links)
+- Email: `info@apexhearo.com` (appears as both display text and `mailto:` links, in
+  the footer of every page and the Contact page's Contact Info card)
 - Service area: "Orange County & neighboring cities"
-- License #: `PLACEHOLDER-000000` — still needs a real license number
+- License #: `1160526`
 
-Find-and-replace these strings across the `.html` files. There is no business email
-or map embed on the site by design — the Contact page form is the only contact
-channel besides phone.
+Find-and-replace these strings across the `.html` files. There is no map embed on
+the site by design — the Contact page form, phone, and email are the contact
+channels.
 
 ### 6. Company story / about page copy
 

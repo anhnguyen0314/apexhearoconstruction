@@ -17,13 +17,13 @@
   --color-white: #fffdf9;
 
   /* Accent — brand red, matching the official logo */
-  --color-accent: #ec3013;
-  --color-accent-dark: #aa230e;
-  --color-accent-light: #fbd1cb;
+  --color-accent: #a72b21;
+  --color-accent-dark: #781f18;
+  --color-accent-light: #fbcfcb;
 
   /* Brand mark colors, from the official logo */
-  --color-brand-red: #ec3013;
-  --color-brand-red-on-dark: #ff9783;
+  --color-brand-red: #a72b21;
+  --color-brand-red-on-dark: #eb9e97;
 
   --color-success: #4a6b4d;
   --color-border: var(--color-warm-gray-300);
@@ -638,6 +638,42 @@ section {
   grid-column: 1 / -1;
 }
 
+.testimonials-more-wrap {
+  margin-top: var(--space-5);
+}
+
+/* Below the 640px breakpoint where .card-grid is a single column, let the
+   testimonials scroll horizontally as a swipeable carousel instead of a
+   tall vertical stack — this keeps mobile usable no matter how many
+   testimonials get added to data/testimonials.json. */
+@media (max-width: 639px) {
+  .card-grid--testimonials {
+    display: flex;
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-2);
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-2);
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+  }
+
+  .card-grid--testimonials::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-grid--testimonials .testimonial-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+
+  .card-grid--testimonials .testimonials-loading,
+  .card-grid--testimonials .testimonials-error {
+    flex: 0 0 100%;
+  }
+}
+
 /* ---------- 8. Service sections & gallery ---------- */
 .service-section {
   padding-block: var(--space-6);
@@ -693,6 +729,10 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.gallery-more-wrap {
+  margin-top: var(--space-4);
 }
 
 /* ---------- 9. Forms ---------- */
@@ -798,6 +838,10 @@ section {
   .stat-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
+.stat-grid.stat-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .stat-item {
   text-align: center;
 }
@@ -832,6 +876,71 @@ section {
 
 .about-grid-media img {
   border-radius: var(--radius);
+}
+
+.contractor-card {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 860px) {
+  .contractor-card { grid-template-columns: 1fr 1.3fr; }
+}
+
+.contractor-photo {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+.contractor-photo img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.contractor-name {
+  margin-bottom: 0;
+}
+
+.contractor-title {
+  color: var(--color-accent-dark);
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.contractor-meta {
+  color: var(--color-warm-gray-500);
+  font-size: 0.9rem;
+}
+
+.contractor-quote {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-charcoal);
+}
+
+.contractor-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.contractor-checklist li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.contractor-checklist li::before {
+  content: "\2713";
+  color: var(--color-accent-dark);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .credential-list {
